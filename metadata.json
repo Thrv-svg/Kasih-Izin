@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Kasih Izin",
+  "description": "Layanan Pengurusan Legalitas Usaha & Perizinan Terpercaya di Indonesia",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

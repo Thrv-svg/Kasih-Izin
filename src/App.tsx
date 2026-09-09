@@ -4,8 +4,8 @@
  */
 
 import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef, useEffect, useState } from 'react';
-import { ArrowRight, Building2, Building, BookOpen, Utensils, Shield, FileText, CheckCircle2, ChevronLeft, ChevronRight, Download, ExternalLink } from 'lucide-react';
+import { useRef, useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { ArrowRight, Building2, Building, BookOpen, Utensils, Shield, FileText, CheckCircle2, ChevronLeft, ChevronRight, Download, ExternalLink, Star, ZoomIn, X } from 'lucide-react';
 import PillNav from './components/PillNav';
 import { BrowserRouter, Routes, Route, useLocation, Link } from 'react-router-dom';
 
@@ -51,6 +51,7 @@ export default function App() {
                 ]
               },
               { label: 'PENJELASAN SEPUTAR LEGALITAS', href: '/penjelasan-seputar-legalitas' },
+              { label: 'Testimoni', href: '/#testimoni' },
               { label: 'Paket Website Perusahaan', href: '/paket-website-perusahaan' },
               { label: 'KBLI 2020', href: '/kbli-2020' },
               { label: 'Contact', href: '/contact' }
@@ -244,6 +245,7 @@ function Home() {
       <ScrollHero />
       <Stats />
       <Services />
+      <Testimonials />
     </>
   );
 }
@@ -550,6 +552,266 @@ function Services() {
           ))}
         </div>
       </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
+
+  const testimonials = [
+    {
+      src: "/testimonials/wp-17362279187651564239156421803595.jpg",
+      title: "Testimoni Legalitas Usaha",
+      category: "Pendirian PT"
+    },
+    {
+      src: "/testimonials/wp-17362282257892445089715819038977.jpg",
+      title: "Penerbitan Izin Cepat & Terpercaya",
+      category: "NIB & Izin Usaha"
+    },
+    {
+      src: "/testimonials/wp-17362282259716236967129016409752.jpg",
+      title: "Respon Cepat & Amanah",
+      category: "PT Perorangan"
+    },
+    {
+      src: "/testimonials/wp-17362283191981101570859247057617.jpg",
+      title: "Kepuasan Layanan Klien",
+      category: "CV Komanditer"
+    },
+    {
+      src: "/testimonials/wp-17362299268634092909673000701311-e1736230257924.jpg",
+      title: "Legalitas Usaha Selesai Tuntas",
+      category: "Pendirian PT"
+    },
+    {
+      src: "/testimonials/wp-17388964224983784876373826968412-edited.jpg",
+      title: "Dokumen Resmi Terbit",
+      category: "NIB & OSS RBA"
+    },
+    {
+      src: "/testimonials/wp-17389018731967853694039475457519-edited.jpg",
+      title: "Bimbingan Legalitas Lengkap",
+      category: "PT Perorangan"
+    },
+    {
+      src: "/testimonials/wp-17389096606094779652742662577310-edited.jpg",
+      title: "Proses Transparan & Jelas",
+      category: "Merek HAKI"
+    },
+    {
+      src: "/testimonials/wp-17389096606734964706109651960511-edited.jpg",
+      title: "Klien Sangat Terbantu",
+      category: "SPP-IRT"
+    },
+    {
+      src: "/testimonials/wp-17389096607254422582524305552682-edited.jpg",
+      title: "Pelayanan Profesional & Ramah",
+      category: "Legalitas UMKM"
+    },
+    {
+      src: "/testimonials/wp-17442579598101253681414722111080-edited.jpg",
+      title: "Legalitas Selesai Tanpa Ribet",
+      category: "PT Perseroan"
+    },
+    {
+      src: "/testimonials/wp-17474419010576513853058041664390-edited.jpg",
+      title: "Izin Usaha Resmi Kemenkumham",
+      category: "Pendirian PT"
+    },
+    {
+      src: "/testimonials/wp-17567998215545521345739363932145-edited.jpg",
+      title: "Proses Cepat & Tepat Waktu",
+      category: "CV Komanditer"
+    },
+    {
+      src: "/testimonials/wp-17567998238996380195052897037260-edited.jpg",
+      title: "Pengurusan Izin Tuntas & Resmi",
+      category: "Legalitas Usaha"
+    },
+    {
+      src: "/testimonials/img-20241113-wa00045973084023840580714-edited.jpg",
+      title: "Chat Kepuasan Pelanggan",
+      category: "Konsultasi Legalitas"
+    },
+    {
+      src: "/testimonials/img-20250410-wa0028591192362049789008-edited.jpg",
+      title: "Rekomendasi Pelaku Bisnis",
+      category: "Pendirian Yayasan"
+    },
+    {
+      src: "/testimonials/whatsapp-image-2025-01-27-at-23.30.11-edited.jpeg",
+      title: "Hasil Kerja Maksimal & Berkas Lengkap",
+      category: "PT Perorangan"
+    },
+    {
+      src: "/testimonials/whatsapp-image-2025-02-13-at-11.53.22-edited.jpeg",
+      title: "Testimoni Nyata Klien",
+      category: "NIB Perorangan"
+    }
+  ];
+
+  const nextImage = () => {
+    if (selectedImageIndex !== null) {
+      setSelectedImageIndex((selectedImageIndex + 1) % testimonials.length);
+    }
+  };
+
+  const prevImage = () => {
+    if (selectedImageIndex !== null) {
+      setSelectedImageIndex((selectedImageIndex - 1 + testimonials.length) % testimonials.length);
+    }
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (selectedImageIndex === null) return;
+      if (e.key === 'Escape') setSelectedImageIndex(null);
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') prevImage();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedImageIndex]);
+
+  return (
+    <section className="py-24 bg-white border-t border-slate-200" id="testimoni">
+      <div className="max-w-6xl mx-auto px-8">
+        {/* Header Testimoni */}
+        <div className="flex flex-col items-center text-center gap-4 mb-16 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-sm font-semibold shadow-xs">
+            <Star className="w-4 h-4 fill-blue-600 text-blue-600" />
+            <span>Testimoni Klien Kasih Izin</span>
+          </div>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
+            Bukti Nyata Kepuasan Klien Kami
+          </h2>
+          <div className="w-20 h-1 bg-blue-600 rounded-full my-1"></div>
+          <p className="text-lg text-slate-600 leading-relaxed">
+            Ratusan pelaku usaha, UMKM, hingga perseroan telah mempercayakan pengurusan legalitas dan perizinan usaha mereka kepada Kasih Izin. Berikut dokumentasi percakapan dan testimoni langsung dari klien kami.
+          </p>
+        </div>
+
+        {/* Masonry Grid Testimoni */}
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+          {testimonials.map((item, index) => (
+            <div
+              key={index}
+              onClick={() => setSelectedImageIndex(index)}
+              className="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-50 border border-slate-200 shadow-sm hover:shadow-xl hover:border-blue-400 transition-all duration-300 cursor-pointer"
+            >
+              <div className="relative overflow-hidden bg-white p-2">
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  className="w-full h-auto object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
+                  loading="lazy"
+                />
+                
+                {/* Hover overlay with badge */}
+                <div className="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl flex flex-col justify-between p-4 m-2 pointer-events-none">
+                  <span className="self-start px-3 py-1 bg-blue-600 text-white text-xs font-semibold rounded-full shadow-md">
+                    {item.category}
+                  </span>
+                  <div className="self-center bg-white/95 text-slate-900 px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                    <ZoomIn className="w-4 h-4 text-blue-600" />
+                    Perbesar Foto
+                  </div>
+                  <span className="text-xs text-white/90 font-medium">
+                    {item.title}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* CTA Konsultasi Testimoni */}
+        <div className="mt-16 p-8 md:p-12 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left shadow-sm">
+          <div className="flex flex-col gap-2">
+            <h3 className="text-2xl md:text-3xl font-bold text-slate-900">
+              Ingin Legalitas Usaha Anda Cepat Terbit?
+            </h3>
+            <p className="text-slate-600 text-base md:text-lg max-w-xl">
+              Konsultasikan kebutuhan perizinan dan pendirian badan usaha Anda bersama tim ahli Kasih Izin sekarang.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/6289526202232"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 font-bold text-base bg-blue-600 text-white px-8 py-4 rounded-full hover:bg-blue-700 transition-all hover:scale-105 active:scale-95 shadow-lg whitespace-nowrap"
+          >
+            Konsultasi Gratis via WhatsApp <ArrowRight className="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+
+      {/* Lightbox Modal */}
+      {selectedImageIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-200"
+          onClick={() => setSelectedImageIndex(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header / Info bar */}
+            <div className="w-full flex items-center justify-between text-white mb-4 px-2">
+              <div className="flex items-center gap-3">
+                <span className="px-3 py-1 bg-blue-600 text-white text-xs font-semibold rounded-full">
+                  {testimonials[selectedImageIndex].category}
+                </span>
+                <span className="text-sm text-slate-300 font-medium">
+                  {testimonials[selectedImageIndex].title} ({selectedImageIndex + 1} dari {testimonials.length})
+                </span>
+              </div>
+              <button
+                onClick={() => setSelectedImageIndex(null)}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
+                title="Tutup (Esc)"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Main Image Container */}
+            <div className="relative w-full max-h-[80vh] flex items-center justify-center rounded-2xl overflow-hidden bg-slate-900/60 p-2 border border-white/10">
+              <img
+                src={testimonials[selectedImageIndex].src}
+                alt={testimonials[selectedImageIndex].title}
+                className="max-h-[75vh] w-auto max-w-full object-contain rounded-xl"
+              />
+
+              {/* Prev button */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  prevImage();
+                }}
+                className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-900/80 hover:bg-blue-600 text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-xs"
+                title="Sebelumnya (Arrow Left)"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+
+              {/* Next button */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  nextImage();
+                }}
+                className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-slate-900/80 hover:bg-blue-600 text-white flex items-center justify-center transition-all shadow-xl backdrop-blur-xs"
+                title="Selanjutnya (Arrow Right)"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -1347,18 +1609,18 @@ function Contact() {
   });
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setStatus('submitting');
     
     try {
       // Menggunakan Google Apps Script Web App URL untuk submit ke Google Sheets
       // URL ini sudah dihubungkan dengan script Google Sheet Anda
-      const scriptUrl = import.meta.env.VITE_GOOGLE_SHEET_URL || 'https://script.google.com/macros/s/AKfycbw7stJFtB5RWDTgGLmJrDs7s1uUUMN6Ow2HZsDr_qsm7V00rBI210XNQ0pLTkhQPqRP/exec';
+      const scriptUrl = (import.meta as any).env?.VITE_GOOGLE_SHEET_URL || 'https://script.google.com/macros/s/AKfycbw7stJFtB5RWDTgGLmJrDs7s1uUUMN6Ow2HZsDr_qsm7V00rBI210XNQ0pLTkhQPqRP/exec';
       
       if (!scriptUrl) {
         console.warn('VITE_GOOGLE_SHEET_URL belum diatur. Menggunakan simulasi submit.');

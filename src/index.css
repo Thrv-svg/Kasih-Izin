@@ -1,1 +1,122 @@
 @import "tailwindcss";
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.2deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-1.2deg);
+  }
+}
+
+@keyframes spin-seal {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-subtle-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px -3px rgba(245, 197, 24, 0.25), 0 0 6px -2px rgba(245, 197, 24, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px 2px rgba(245, 197, 24, 0.45), 0 0 10px 0px rgba(59, 130, 246, 0.3);
+  }
+}
+
+@keyframes pulse-shield-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px -3px rgba(16, 185, 129, 0.25), 0 0 6px -2px rgba(59, 130, 246, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 24px 2px rgba(16, 185, 129, 0.45), 0 0 12px 1px rgba(16, 185, 129, 0.3);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-20deg);
+  }
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate(12px, -10px) scale(1.04);
+    opacity: 0.18;
+  }
+}
+
+@keyframes ambient-drift-reverse {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate(-10px, 8px) scale(0.97);
+    opacity: 0.16;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 6s ease-in-out infinite;
+}
+
+.animate-spin-seal {
+  animation: spin-seal 35s linear infinite;
+}
+
+.animate-pulse-subtle-glow {
+  animation: pulse-subtle-glow 3.5s ease-in-out infinite;
+}
+
+.animate-pulse-shield-glow {
+  animation: pulse-shield-glow 3.5s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 4s ease-in-out infinite;
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 10s ease-in-out infinite;
+}
+
+.animate-ambient-drift-reverse {
+  animation: ambient-drift-reverse 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-float-reverse,
+  .animate-spin-seal,
+  .animate-pulse-subtle-glow,
+  .animate-pulse-shield-glow,
+  .animate-shimmer,
+  .animate-ambient-drift,
+  .animate-ambient-drift-reverse {
+    animation: none !important;
+  }
+}
